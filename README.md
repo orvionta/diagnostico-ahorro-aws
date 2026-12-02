@@ -81,7 +81,7 @@ Una vez desplegado, puedes comprobar que el rol no puede hacer lo que no debe:
 
 El script usa `aws iam simulate-principal-policy` (no ejecuta ninguna acción real) y muestra `allowed` / `implicitDeny` para un conjunto de acciones sensibles (leer objetos de S3, secretos, borrar instancias…). Todas deben salir **denegadas**. Funciona en Linux, macOS y Git Bash en Windows.
 
-**Comprobado el 12-nov-2026 con el simulador de políticas de IAM:** las 17 acciones sensibles del script (leer o escribir objetos de S3, leer DynamoDB, borrar o modificar RDS, leer secretos y parámetros de SSM, leer el *user data* de una instancia, lanzar o terminar instancias, leer logs, crear usuarios IAM…) salen **denegadas**, y las 6 de coste e inventario (Cost Explorer, volúmenes EBS, IPs elásticas, RDS, ciclo de vida de S3 y métricas de CloudWatch) salen **permitidas**.
+**Comprobado el 2-dic-2026 con el simulador de políticas de IAM, con el rol desplegado en una cuenta propia:** las 17 acciones sensibles del script (leer o escribir objetos de S3, leer DynamoDB, borrar o modificar RDS, leer secretos y parámetros de SSM, leer el *user data* de una instancia, lanzar o terminar instancias, leer logs, crear usuarios IAM…) salen **denegadas**, y las 6 de coste e inventario (Cost Explorer, volúmenes EBS, IPs elásticas, RDS, ciclo de vida de S3 y métricas de CloudWatch) salen **permitidas**.
 
 La propia AWS avisa de que el simulador puede no coincidir con el comportamiento real. Por eso recomiendo hacer también una prueba real en tu entorno: despliega el rol, asúmelo desde otra cuenta (con y sin External ID) e intenta esas mismas acciones. Lo esperado es `AccessDenied` o `UnauthorizedOperation` en todas las sensibles.
 
